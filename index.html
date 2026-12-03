@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SILT: Self-Building Program</title>
+  <meta name="description" content="Free open-source desktop safety harness that turns browser AI chats (DeepSeek, Qwen, Kimi) into local coding agents with snapshots and rollback.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <svg viewBox="-30 -30 1304 1304" aria-hidden="true">
+          <path fill="currentColor" fill-rule="evenodd" d="M339.46 24.9A85 85 0 0 1 399.57 0L844.43 0A85 85 0 0 1 904.54 24.9L1219.1 339.46A85 85 0 0 1 1244 399.57L1244 844.43A85 85 0 0 1 1219.1 904.54L904.54 1219.1A85 85 0 0 1 844.43 1244L399.57 1244A85 85 0 0 1 339.46 1219.1L24.9 904.54A85 85 0 0 1 0 844.43L0 399.57A85 85 0 0 1 24.9 339.46ZM408.29 154.06A48 48 0 0 1 442.23 140L461.08 140A16 16 0 0 1 472.39 144.69L643.39 315.69A16 16 0 0 1 632.08 343L477 343A20 20 0 0 0 457 363L457 421A20 20 0 0 0 477 441L818 441A20 20 0 0 0 838 421L838 194.98A16 16 0 0 1 865.31 183.66L1089.94 408.29A48 48 0 0 1 1104 442.23L1104 801.77A48 48 0 0 1 1089.94 835.71L865.31 1060.34A16 16 0 0 1 838 1049.02L838 823A20 20 0 0 0 818 803L477 803A20 20 0 0 0 457 823L457 881A20 20 0 0 0 477 901L632.08 901A16 16 0 0 1 643.39 928.31L472.39 1099.31A16 16 0 0 1 461.08 1104L442.23 1104A48 48 0 0 1 408.29 1089.94L154.06 835.71A48 48 0 0 1 140 801.77L140 442.23A48 48 0 0 1 154.06 408.29ZM633.61 167.31A16 16 0 0 1 644.92 140L724 140A16 16 0 0 1 740 156L740 235.08A16 16 0 0 1 712.69 246.39ZM633.61 1076.69A16 16 0 0 0 644.92 1104L724 1104A16 16 0 0 0 740 1088L740 1008.92A16 16 0 0 0 712.69 997.61Z"/>
+        </svg>
+        <span>SILT</span>
+        <span class="badge">v1.0.0</span>
+      </div>
+      <div class="nav-actions">
+        <a id="nav-repo" href="#" target="_blank" rel="noopener">GitHub</a>
+        <a id="nav-releases" href="#" target="_blank" rel="noopener">Releases</a>
+        <button type="button" class="lang-btn" id="lang-toggle">RU</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <svg class="hero-logo" viewBox="-30 -30 1304 1304" aria-hidden="true">
+          <path fill="currentColor" fill-rule="evenodd" d="M339.46 24.9A85 85 0 0 1 399.57 0L844.43 0A85 85 0 0 1 904.54 24.9L1219.1 339.46A85 85 0 0 1 1244 399.57L1244 844.43A85 85 0 0 1 1219.1 904.54L904.54 1219.1A85 85 0 0 1 844.43 1244L399.57 1244A85 85 0 0 1 339.46 1219.1L24.9 904.54A85 85 0 0 1 0 844.43L0 399.57A85 85 0 0 1 24.9 339.46ZM408.29 154.06A48 48 0 0 1 442.23 140L461.08 140A16 16 0 0 1 472.39 144.69L643.39 315.69A16 16 0 0 1 632.08 343L477 343A20 20 0 0 0 457 363L457 421A20 20 0 0 0 477 441L818 441A20 20 0 0 0 838 421L838 194.98A16 16 0 0 1 865.31 183.66L1089.94 408.29A48 48 0 0 1 1104 442.23L1104 801.77A48 48 0 0 1 1089.94 835.71L865.31 1060.34A16 16 0 0 1 838 1049.02L838 823A20 20 0 0 0 818 803L477 803A20 20 0 0 0 457 823L457 881A20 20 0 0 0 477 901L632.08 901A16 16 0 0 1 643.39 928.31L472.39 1099.31A16 16 0 0 1 461.08 1104L442.23 1104A48 48 0 0 1 408.29 1089.94L154.06 835.71A48 48 0 0 1 140 801.77L140 442.23A48 48 0 0 1 154.06 408.29ZM633.61 167.31A16 16 0 0 1 644.92 140L724 140A16 16 0 0 1 740 156L740 235.08A16 16 0 0 1 712.69 246.39ZM633.61 1076.69A16 16 0 0 0 644.92 1104L724 1104A16 16 0 0 0 740 1088L740 1008.92A16 16 0 0 0 712.69 997.61Z"/>
+        </svg>
+        <h1 data-i18n="title">Self-Building Program</h1>
+        <p class="tagline" data-i18n="tagline">The AI breaks things, SILT rolls them back.</p>
+        <p class="subtitle" data-i18n="subtitle">
+          Free, open-source desktop safety harness that connects DeepSeek, Qwen, and Kimi web chats directly to a sandboxed folder on your PC. No API keys, no subscriptions.
+        </p>
+        <div class="cta-row">
+          <a id="btn-download" class="btn btn-primary" href="#">
+            <span data-i18n="dl">Download for Windows (SILT-Setup.exe)</span>
+          </a>
+          <a id="btn-source" class="btn btn-secondary" href="#" target="_blank" rel="noopener">
+            <span data-i18n="src">Source Code on GitHub</span>
+          </a>
+        </div>
+        <div class="meta-note" data-i18n="meta">Windows 10/11 (x64) · Node.js not required · MIT License</div>
+      </section>
+
+      <section class="flow-box" aria-label="Architecture preview">
+        <div class="flow-header">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <div class="flow-line">1. <span class="hl">[DeepSeek / Qwen / Kimi]</span> &rarr; outputs JSON or native &lt;DSML&gt; tool call</div>
+        <div class="flow-line">2. <span class="hl">[SILT Parser]</span> &rarr; repairs broken quotes/brackets &amp; validates schema</div>
+        <div class="flow-line">3. <span class="hl">[Snapshot Store]</span> &rarr; <span class="ok">OK</span> saved backup state before editing files</div>
+        <div class="flow-line">4. <span class="hl">[MCP Sandbox]</span> &rarr; executes strictly inside <code>roof/</code> &amp; checks syntax</div>
+        <div class="flow-line">5. <span class="hl">[Autowork Pacer]</span> &rarr; pastes results back (Slow / Norm / Fast)</div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h3 data-i18n="f1_t">Sandbox with a Parachute</h3>
+          <p data-i18n="f1_d">All AI operations stay locked inside roof/. Automatic snapshots are created before every batch of edits so you can roll back in one step.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f2_t">JSON Repair &amp; DSML Fallback</h3>
+          <p data-i18n="f2_d">Automatically fixes missing quotes, trailing commas, and unescaped code strings. Supports native DeepSeek &lt;DSML&gt; tags out of the box.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f3_t">Zero API Keys Needed</h3>
+          <p data-i18n="f3_d">Works directly through your existing web sessions for DeepSeek, Qwen, and Kimi, with isolated cookies and one-click context pasting.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f4_t">Security Gate &amp; Autowork</h3>
+          <p data-i18n="f4_d">Every shell command passes through an in-app confirmation modal. Choose manual sending or human-paced Autowork (Slow, Norm, Fast).</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>SILT · Open-source under MIT License</div>
+      <div>
+        Built by <a id="footer-dev" href="#" target="_blank" rel="noopener">reservdev.ru</a>
+      </div>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
